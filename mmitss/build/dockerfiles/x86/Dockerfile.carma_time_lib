@@ -10,7 +10,6 @@ SHELL ["/bin/bash", "-c"]
 # finish all related tasks in the sh file 
 
 COPY ./carma_time_lib.sh /root/dev_ws/mmitss/build/dockerfiles/x86/
-COPY --chmod=644 ./stol-apt-repository.gpg /root/dev_ws/mmitss/build/dockerfiles/x86/
 
 WORKDIR /root/dev_ws/mmitss/build/dockerfiles/x86/
 

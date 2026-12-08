@@ -34,7 +34,6 @@ RUN ldconfig
 
 RUN mkdir -p /mmitss
 COPY --chmod=777 build/dockerfiles/x86/scripts/carma_time_lib.sh /mmitss
-COPY --chmod=644 build/dockerfiles/x86/scripts/stol-apt-repository.gpg /mmitss/
 
 RUN mkdir /var/net-snmp
 RUN mkdir /var/net-snmp/mib_indexes

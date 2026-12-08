@@ -15,12 +15,18 @@ We install CARMA Time Library via `apt` first.
 
 
 ```shell
+sudo apt-get update
+sudo apt-get install -y ca-certificates curl
+# Download the STOL APT public key from the shared actions repository.
+sudo curl -fsSL https://raw.githubusercontent.com/usdot-fhwa-stol/actions/main/add-stol-apt-repository/stol-apt-repository.gpg \
+    -o /usr/share/keyrings/stol-apt-repository.gpg &&
+sudo chmod a+r /usr/share/keyrings/stol-apt-repository.gpg
 # Get ubuntu distribution code name. All STOL APT debian packages are pushed to S3 bucket based on distribution codename.
 . /etc/lsb-release
 # add the STOL APT repository, use sudo to avoid permission deny
-echo "deb [trusted=yes] http://s3.amazonaws.com/stol-apt-repository ${DISTRIB_CODENAME} main" | sudo tee /etc/apt/sources.list.d/stol-apt-repository.list > /dev/null 
-apt update
-apt install carma-clock-1
+echo "deb [signed-by=/usr/share/keyrings/stol-apt-repository.gpg] https://s3.amazonaws.com/stol-apt-repository ${DISTRIB_CODENAME} main" | sudo tee /etc/apt/sources.list.d/stol-apt-repository.list > /dev/null
+sudo apt update
+sudo apt install carma-clock-1
 ```
 
 The steps above add the relevant STOL apt repository for pulling the correct Debian package.
