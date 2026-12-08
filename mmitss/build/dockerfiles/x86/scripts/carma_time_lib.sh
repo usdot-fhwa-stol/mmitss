@@ -1,7 +1,13 @@
 #!/bin/bash
 set -ex
 
-echo "deb [trusted=yes] http://s3.amazonaws.com/stol-apt-repository develop focal" > /etc/apt/sources.list.d/stol-apt-repository.list
+if [ ! -s /etc/ssl/certs/ca-certificates.crt ]; then
+    apt-get update
+    apt-get install -y ca-certificates
+fi
+install -m 644 "$(dirname "$0")/stol-apt-repository.gpg" /usr/share/keyrings/stol-apt-repository.gpg
+
+echo "deb [signed-by=/usr/share/keyrings/stol-apt-repository.gpg] https://s3.amazonaws.com/stol-apt-repository develop focal" > /etc/apt/sources.list.d/stol-apt-repository.list
 apt update --fix-missing
 apt-get install -y \
     curl \
