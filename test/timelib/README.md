@@ -15,8 +15,8 @@ We install CARMA Time Library via `apt` first.
 
 
 ```shell
-sudo apt-get update
-sudo apt-get install -y ca-certificates curl
+sudo apt update
+sudo apt install -y ca-certificates curl
 # Download the STOL APT public key from the shared actions repository.
 sudo curl -fsSL https://raw.githubusercontent.com/usdot-fhwa-stol/actions/main/add-stol-apt-repository/stol-apt-repository.gpg \
     -o /usr/share/keyrings/stol-apt-repository.gpg &&

@@ -2,8 +2,8 @@
 set -ex
 
 if [ ! -s /etc/ssl/certs/ca-certificates.crt ] || ! command -v curl >/dev/null 2>&1; then
-    apt-get update
-    apt-get install -y ca-certificates curl
+    apt update
+    apt install -y ca-certificates curl
 fi
 # Download the STOL APT public key from the shared actions repository.
 curl -fsSL https://raw.githubusercontent.com/usdot-fhwa-stol/actions/main/add-stol-apt-repository/stol-apt-repository.gpg \
